@@ -1,0 +1,3 @@
+# Bloquea cualquier acceso HTTP directo a esta carpeta.
+# Solo debe ser incluida (include/require) desde PHP interno.
+Require all denied

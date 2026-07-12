@@ -1,0 +1,14 @@
+# =====================================================================
+# Red de seguridad: si el DocumentRoot del servidor apunta por error a
+# la RAÍZ de este proyecto (en vez de a /public, que es lo recomendado),
+# este archivo bloquea el acceso directo a las carpetas sensibles.
+# =====================================================================
+
+RewriteEngine On
+
+# Bloquea acceso directo a config/ e includes/ bajo cualquier circunstancia
+RewriteRule ^config/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+# Si alguien visita la raíz "/", lo mandamos al catálogo público
+RewriteRule ^$ public/index.php [L]

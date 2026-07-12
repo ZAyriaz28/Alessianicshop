@@ -1,0 +1,191 @@
+/* ===============================================================
+   ALESSIA NIC — Tienda pública
+   Reutiliza la misma paleta e identidad de marca que el Ledger,
+   pero orientada a catálogo/venta (sin componentes administrativos).
+=============================================================== */
+
+:root {
+    --color-ink: #2B1F2E;
+    --color-berry: #99315A;
+    --color-berry-dark: #7A2547;
+    --color-blush: #F6DCE6;
+    --color-gold: #B8872B;
+    --color-gold-light: #F3E3C4;
+    --color-cream: #FCF8F5;
+    --color-surface: #FFFFFF;
+    --color-muted: #8A7A85;
+    --color-border: #EFE2E7;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --tap-min: 48px;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--color-cream);
+    background-image:
+        radial-gradient(circle at top right, var(--color-blush) 0%, transparent 45%),
+        radial-gradient(circle at bottom left, var(--color-gold-light) 0%, transparent 40%);
+    background-attachment: fixed;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ===== Header de la tienda ===== */
+.store-header {
+    background: rgba(252, 248, 245, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-mark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: var(--color-berry-dark);
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--color-berry) 0%, var(--color-berry-dark) 100%);
+    border-radius: var(--radius-lg);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-banner h1 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* ===== Filtros de categoría ===== */
+.chip-categoria {
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.chip-categoria.active,
+.chip-categoria:hover {
+    background: var(--color-berry);
+    border-color: var(--color-berry);
+    color: #fff;
+}
+
+/* ===== Tarjeta de producto ===== */
+.producto-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(43, 31, 46, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(43, 31, 46, 0.12);
+}
+
+.producto-imagen {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, var(--color-blush), var(--color-gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-berry);
+    font-size: 2.5rem;
+}
+
+.producto-precio {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-berry-dark);
+}
+
+.badge-nuevo {
+    background: var(--color-gold);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+/* ===== Botones ===== */
+.btn {
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-tienda-primary {
+    background: linear-gradient(135deg, var(--color-berry), var(--color-berry-dark));
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+.btn-tienda-primary:hover,
+.btn-tienda-primary:focus {
+    color: #fff;
+    filter: brightness(1.05);
+}
+
+.btn-tienda-primary:active { transform: scale(0.98); }
+
+.btn-tienda-outline {
+    border: 2px solid var(--color-berry);
+    color: var(--color-berry);
+    border-radius: var(--radius-md);
+    background: transparent;
+    font-weight: 600;
+}
+
+.btn-tienda-outline:hover {
+    background: var(--color-berry);
+    color: #fff;
+}
+
+/* ===== Footer ===== */
+.store-footer {
+    background: var(--color-ink);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.store-footer .brand-mark { color: #fff; }
+
+/* ===== Responsive ===== */
+@media (max-width: 767px) {
+    .hero-banner h1 { font-size: 1.6rem; }
+    .brand-mark { font-size: 1.4rem; }
+}
